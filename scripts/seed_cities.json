@@ -1,0 +1,72 @@
+[
+  {
+    "id": "g1816670",
+    "name": "北京",
+    "nameEn": "Beijing",
+    "pinyin": "beijing",
+    "admin": "北京市",
+    "country": "中国",
+    "countryCode": "CN",
+    "lat": 39.9075,
+    "lon": 116.3972,
+    "timezone": "Asia/Shanghai",
+    "population": 18960744,
+    "geocodeId": 1816670
+  },
+  {
+    "id": "g13215868",
+    "name": "上海",
+    "nameEn": "Shanghai Shichang Shequ",
+    "pinyin": "shanghai",
+    "admin": "河南",
+    "country": "中国",
+    "countryCode": "CN",
+    "lat": 34.663,
+    "lon": 112.3833,
+    "timezone": "Asia/Shanghai",
+    "population": 0,
+    "geocodeId": 13215868
+  },
+  {
+    "id": "g1809858",
+    "name": "广州",
+    "nameEn": "Guangzhou",
+    "pinyin": "guangzhou",
+    "admin": "广东",
+    "country": "中国",
+    "countryCode": "CN",
+    "lat": 23.1167,
+    "lon": 113.25,
+    "timezone": "Asia/Shanghai",
+    "population": 18676605,
+    "geocodeId": 1809858
+  },
+  {
+    "id": "g1795565",
+    "name": "深圳",
+    "nameEn": "Shenzhen",
+    "pinyin": "shenzhen",
+    "admin": "广东",
+    "country": "中国",
+    "countryCode": "CN",
+    "lat": 22.5455,
+    "lon": 114.0683,
+    "timezone": "Asia/Shanghai",
+    "population": 17494398,
+    "geocodeId": 1795565
+  },
+  {
+    "id": "g1815286",
+    "name": "成都",
+    "nameEn": "Chengdu",
+    "pinyin": "chengdu",
+    "admin": "四川",
+    "country": "中国",
+    "countryCode": "CN",
+    "lat": 30.6667,
+    "lon": 104.0667,
+    "timezone": "Asia/Shanghai",
+    "population": 20937757,
+    "geocodeId": 1815286
+  }
+]

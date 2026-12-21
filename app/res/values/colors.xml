@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="window_bg">#0B111B</color>
+    <color name="nav_bg">#B30B111B</color>
+    <color name="primary">#A6D8FF</color>
+    <color name="on_primary">#00344F</color>
+    <color name="primary_container">#0C4A6E</color>
+    <color name="on_primary_container">#CDE8FF</color>
+    <color name="on_surface">#EAF1F8</color>
+    <color name="on_surface_variant">#BDC8D6</color>
+</resources>
