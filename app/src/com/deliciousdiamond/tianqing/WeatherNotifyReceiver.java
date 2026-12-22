@@ -73,9 +73,9 @@ public final class WeatherNotifyReceiver extends BroadcastReceiver {
         b.setCategory(Notification.CATEGORY_STATUS);
 
         if (f == null) {
-            b.setContentTitle(city.name + " · 天青天气");
+            b.setContentTitle(city.name + " · 天气");
             b.setContentText("点按打开应用，获取最新天气与未来预报");
-            b.setStyle(new Notification.BigTextStyle().bigText("点按打开天青天气，获取当前天气、未来 16 天预报、空气质量与生活指数。"));
+            b.setStyle(new Notification.BigTextStyle().bigText("点按打开「天气」，获取当前天气、未来 16 天预报、空气质量与生活指数。"));
         } else {
             int tempUnit = CityStore.getTempUnit(app);
             String title = city.name + " · " + (f.demo ? "离线演示" : (f.fromCache ? "天气缓存" : "今日天气"));

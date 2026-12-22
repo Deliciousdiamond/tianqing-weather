@@ -343,7 +343,7 @@ public final class SettingsActivity extends Activity {
                 12.5f, Ui.TEXT_2, Ui.TF_REGULAR);
         body.setLineSpacing(dp(3), 1f);
         about.addView(body);
-        TextView widgetNote = Ui.text(this, "桌面小组件：长按桌面空白处 → 小组件 → 天青天气 · 当前天气。", 11.5f, Ui.TEXT_3, Ui.TF_REGULAR);
+        TextView widgetNote = Ui.text(this, "桌面小组件：长按桌面空白处 → 小组件 → 天气 · 当前天气。", 11.5f, Ui.TEXT_3, Ui.TF_REGULAR);
         widgetNote.setLineSpacing(dp(2), 1f);
         about.addView(widgetNote, Ui.match(this, 10, 0));
 
@@ -360,7 +360,7 @@ public final class SettingsActivity extends Activity {
         buttons.addView(link, Ui.lp(this, ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, 6, 0, 0, 0));
         about.addView(buttons, Ui.match(this, 10, 0));
 
-        TextView version = Ui.text(this, "天青天气 1.0.2 · 本地缓存 10 分钟", 10.5f, Ui.TEXT_3, Ui.TF_REGULAR);
+        TextView version = Ui.text(this, "天气 1.0.3 · 本地缓存 10 分钟", 10.5f, Ui.TEXT_3, Ui.TF_REGULAR);
         version.setGravity(Gravity.CENTER);
         about.addView(version, Ui.match(this, 12, 0));
         addCard(about);
@@ -381,7 +381,7 @@ public final class SettingsActivity extends Activity {
         Model.Current cur = f.current;
         Model.Day day0 = f.daily.isEmpty() ? null : f.daily.get(0);
         StringBuilder sb = new StringBuilder();
-        sb.append("【天青天气】").append(f.city.name).append(" ")
+        sb.append("【天气】").append(f.city.name).append(" ")
                 .append(TimeUtils.formatDateTimeCN(TimeUtils.nowAt(f.utcOffsetSeconds))).append("\n");
         sb.append("当前 ").append(Units.tempWithUnit(cur.temperature, tempUnit)).append(" ")
                 .append(WeatherCodes.label(cur.weatherCode));
@@ -401,7 +401,7 @@ public final class SettingsActivity extends Activity {
                     .append(Math.round(f.air.usAqi)).append("）");
         }
         if (f.demo) sb.append("\n（离线演示数据，非实时）");
-        sb.append("\n—— 来自天青天气");
+        sb.append("\n—— 来自天气");
         Intent send = new Intent(Intent.ACTION_SEND);
         send.setType("text/plain");
         send.putExtra(Intent.EXTRA_TEXT, sb.toString());
@@ -469,7 +469,7 @@ public final class SettingsActivity extends Activity {
             } catch (Exception ignored) {}
         }
         if (!allowed) {
-            notifyHint.setText("提醒已开启，但系统尚未允许发送通知。请到系统设置 → 通知中允许天青天气发送通知。");
+            notifyHint.setText("提醒已开启，但系统尚未允许发送通知。请到系统设置 → 通知中允许「天气」发送通知。");
         } else {
             String t = String.format(Locale.US, "%02d:%02d", CityStore.getNotifyHour(this), CityStore.getNotifyMinute(this));
             notifyHint.setText("已开启：每天约 " + t + " 发送一次本地天气摘要。可在系统设置中调整通知样式。");

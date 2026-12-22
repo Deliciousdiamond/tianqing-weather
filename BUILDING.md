@@ -1,6 +1,6 @@
-# 构建天青天气
+# 构建天气
 
-天青天气不依赖 Gradle、Kotlin、AndroidX 或第三方库。它使用纯 Java 与 Android 框架 API，通过 Android SDK 命令行工具直接生成签名 APK。
+「天气」不依赖 Gradle、Kotlin、AndroidX 或第三方库。它使用纯 Java 与 Android 框架 API，通过 Android SDK 命令行工具直接生成签名 APK。
 
 ## 需要什么
 
@@ -48,17 +48,17 @@ export LAMBDA_STUBS="$ANDROID_HOME/build-tools/34.0.0/core-lambda-stubs.jar"
 `build.sh` 会自动加载项目根目录的 `.env`（如果存在）。产物默认是：
 
 ```text
-build/TianQingWeather-1.0.2.apk
-build/TianQingWeather-1.0.2.apk.sha256
+build/TianQingWeather-1.0.3.apk
+build/TianQingWeather-1.0.3.apk.sha256
 ```
 
 想同时复制到其他位置（例如手机下载目录）：
 
 ```bash
-COPY_TO="/sdcard/Download/TianQingWeather-1.0.2.apk" ./build.sh
+COPY_TO="/sdcard/Download/TianQingWeather-1.0.3.apk" ./build.sh
 ```
 
-校验文件只记录 APK 的文件名；在 APK 所在目录运行 `sha256sum -c TianQingWeather-1.0.2.apk.sha256` 即可校验。
+校验文件只记录 APK 的文件名；在 APK 所在目录运行 `sha256sum -c TianQingWeather-1.0.3.apk.sha256` 即可校验。
 
 ## 环境变量
 
@@ -70,15 +70,15 @@ COPY_TO="/sdcard/Download/TianQingWeather-1.0.2.apk" ./build.sh
 | `KEY_PASS` | 否 | 默认与 `KEYSTORE_PASS` 相同 |
 | `ANDROID_JAR` | 是 | Android Platform 29 的 `android.jar`；默认尝试 `${ANDROID_HOME:-$HOME/Android/Sdk}/platforms/android-29/android.jar` |
 | `LAMBDA_STUBS` | 建议显式设置 | Build-Tools 目录中的 `core-lambda-stubs.jar`；未设置时按 PATH 中的 `d8` 自动定位 |
-| `OUT` | 否 | 默认 `build/TianQingWeather-1.0.2.apk` |
+| `OUT` | 否 | 默认 `build/TianQingWeather-1.0.3.apk` |
 | `COPY_TO` | 否 | 构建成功后复制的目标 APK 路径 |
 
 ## 3. 验证与安装
 
 ```bash
-apksigner verify --verbose --print-certs build/TianQingWeather-1.0.2.apk
-aapt dump badging build/TianQingWeather-1.0.2.apk | head -20
-adb install -r build/TianQingWeather-1.0.2.apk
+apksigner verify --verbose --print-certs build/TianQingWeather-1.0.3.apk
+aapt dump badging build/TianQingWeather-1.0.3.apk | head -20
+adb install -r build/TianQingWeather-1.0.3.apk
 ```
 
 也可以把 APK 复制到手机存储，用文件管理器点开安装。应用要求 Android 8.0（API 26）或更高版本。

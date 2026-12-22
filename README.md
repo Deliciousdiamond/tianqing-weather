@@ -1,6 +1,6 @@
 <div align="center">
-  <img src="docs/icon-preview.png" width="132" alt="天青天气应用图标">
-  <h1>天青天气</h1>
+  <img src="docs/icon-preview.png" width="132" alt="天气应用图标">
+  <h1>天气</h1>
   <p>一款轻量、离线友好的 Android 天气应用：从分钟级降水到 16 天趋势，一屏看清。</p>
   <p>
     <a href="https://github.com/Deliciousdiamond/tianqing-weather/releases/latest"><img alt="GitHub Release" src="https://img.shields.io/github/v/release/Deliciousdiamond/tianqing-weather?display_name=tag&sort=semver&style=flat-square&label=release"></a>
@@ -9,7 +9,7 @@
   </p>
 </div>
 
-天青天气是一款用**纯 Java 与 Android 框架 API** 编写的天气应用：不使用 AndroidX、Kotlin、Gradle、第三方 UI 库或统计 SDK。界面采用 Material Design 3 的视觉语言（色调角色、圆角卡片、胶囊控件、分段选择与涟漪状态层）和极简的深色纯色背景，但**应用界面和文案中不出现该设计体系的名称**。
+「天气」是一款用**纯 Java 与 Android 框架 API** 编写的天气应用：不使用 AndroidX、Kotlin、Gradle、第三方 UI 库或统计 SDK。界面采用 Material Design 3 的视觉语言（色调角色、圆角卡片、胶囊控件、分段选择与涟漪状态层）和极简的深色纯色背景，但**应用界面和文案中不出现该设计体系的名称**。应用显示名称现已改为「天气」；包名与仓库地址沿用既有标识，保证已有安装可以覆盖升级。
 
 天气数据来自 [Open-Meteo](https://open-meteo.com/)，无需 API Key，也没有自建后端。
 
@@ -23,7 +23,7 @@
 - **空气质量**：美国 AQI 数值与等级、健康建议，以及 PM2.5、PM10、O₃、NO₂、SO₂、CO 六项污染物浓度。
 - **日出日落与月相**：太阳轨迹、白昼时长、月相名称与照明度，均按所选城市当地日期计算。
 - **天气详情**：体感温度、相对湿度、风向风速、阵风、气压、云量、能见度、紫外线、露点温度，以及每项指标对应的简短解读。
-- **生活指数**：穿衣、晨练、紫外线、雨伞、洗车、晾晒、感冒、运动 8 项今日建议；每张卡片使用与内容对应的图标徽章，并在右下角叠加大号淡灰项目名水印。
+- **生活指数**：穿衣、晨练、紫外线、雨伞、洗车、晾晒、感冒、运动 8 项今日建议；每张卡片使用与内容对应的图标徽章，并在右下角叠加大号淡灰图标水印。
 - **城市管理**：最多保存 30 个城市；内置 464 个城市，可按中文、拼音或英文搜索，并在线补充全球城市；支持定位当前位置；城市列表显示最近一次缓存的气温与天气现象。
 - **纯色背景**：默认墨夜纯色；可在设置中选择 8 种深色预设，或自定义色相、饱和度和亮度（限定深色范围，保证浅色文字清晰）。背景不使用图片、渐变或动态效果，也不持续重绘。
 - **单位与分享**：温度支持 °C / °F；风速支持 km/h、m/s、mph、蒲福风级；设置中的「关于数据」卡片可把当前天气摘要分享到其他应用。
@@ -36,18 +36,18 @@
 - 深色天气主题，颜色角色包括 primary、secondary、tertiary 及其容器色与表面色；卡片圆角 28dp，内层容器 16–20dp，按钮与标签使用胶囊圆角。
 - 顶部栏只保留城市选择胶囊、刷新和设置按钮；主界面由实况、分钟降水、逐小时、逐日、日出日落、天气详情、空气质量、生活指数等卡片组成。
 - 自绘小时曲线、降水柱、AQI 色带、太阳轨迹、逐日温度区间、天气图标与开关控件，不依赖图片资源或第三方绘图库。
-- 生活指数卡片的图标全部为自绘线条图标：T 恤、日出、太阳、雨伞、汽车、衣架、温度计、哑铃；加载页只保留标题、城市名和进度指示。
+- 生活指数卡片的图标全部为自绘线条图标：T 恤、日出、太阳、雨伞、汽车、衣架、温度计、哑铃；卡片右下角以同款图标的淡灰大号版本作为水印；加载页只保留标题、城市名和进度指示。
 - 主界面底部不再保留「关于数据」卡片；数据来源、隐私说明、小组件路径、分享天气、Open-Meteo 链接与版本信息统一收进设置页最底部的「关于数据」卡片。
 - 页面切换、刷新旋转与加载进度使用系统或应用内的短动画；背景是静态纯色，不占用持续重绘。
 - 应用内所有文案均为中文；城市、天气代码、单位和日期时间会按所选城市时区本地化展示。
 
 ## 安装
 
-要求 **Android 8.0（API 26）或更高版本**；当前版本 1.0.2，`targetSdk 29`。
+要求 **Android 8.0（API 26）或更高版本**；当前版本 1.0.3，`targetSdk 29`。
 
 - [下载最新版本 APK](https://github.com/Deliciousdiamond/tianqing-weather/releases/latest)
-- [v1.0.2 直接下载](https://github.com/Deliciousdiamond/tianqing-weather/releases/download/v1.0.2/TianQingWeather-1.0.2.apk)
-- 同一 Release 提供 `TianQingWeather-1.0.2.apk.sha256` 校验文件
+- [v1.0.3 直接下载](https://github.com/Deliciousdiamond/tianqing-weather/releases/download/v1.0.3/TianQingWeather-1.0.3.apk)
+- 同一 Release 提供 `TianQingWeather-1.0.3.apk.sha256` 校验文件
 
 在手机上点开 APK 并允许“安装未知应用”即可。首次使用定位或开启每日提醒时，系统才会请求相应权限。本项目不提供应用内自动更新；同一签名的新版本可以直接覆盖安装，如果遇到签名不一致，需要先卸载旧版本。
 
@@ -104,7 +104,7 @@ export LAMBDA_STUBS="$ANDROID_HOME/build-tools/34.0.0/core-lambda-stubs.jar"
 ./build.sh
 ```
 
-产物为 `build/TianQingWeather-1.0.2.apk`，同时生成同名 `.sha256` 文件。`keystore/`、`.env`、`build/` 与 `*.apk` 都已被 Git 忽略。
+产物为 `build/TianQingWeather-1.0.3.apk`，同时生成同名 `.sha256` 文件。`keystore/`、`.env`、`build/` 与 `*.apk` 都已被 Git 忽略。
 
 ## 项目结构
 

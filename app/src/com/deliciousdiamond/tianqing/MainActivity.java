@@ -157,7 +157,7 @@ public final class MainActivity extends Activity {
         LinearLayout cityTexts = new LinearLayout(this);
         cityTexts.setOrientation(LinearLayout.VERTICAL);
         cityTexts.setPadding(dp(6), 0, 0, 0);
-        topCity = Ui.text(this, "天青天气", 16f, Ui.TEXT, Ui.TF_MEDIUM);
+        topCity = Ui.text(this, "天气", 16f, Ui.TEXT, Ui.TF_MEDIUM);
         topCity.setSingleLine(true);
         topCity.setEllipsize(TextUtils.TruncateAt.END);
         topCity.setMaxWidth(dp(132));
@@ -819,15 +819,12 @@ public final class MainActivity extends Activity {
         FrameLayout tile = new FrameLayout(this);
         tile.setBackground(Ui.stroke(this, 0x10FFFFFF, 0x16FFFFFF, 20, 1));
 
-        // A low-contrast item name sits behind the content as a watermark.
-        TextView watermark = Ui.text(this, li.title, li.title.length() > 2 ? 30f : 34f, 0x24FFFFFF, Ui.TF_MEDIUM);
-        watermark.setGravity(Gravity.END | Gravity.BOTTOM);
-        watermark.setSingleLine(true);
-        watermark.setEllipsize(TextUtils.TruncateAt.END);
-        watermark.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        // A large, low-contrast copy of the item's icon sits behind the content.
+        final int iconKind = lifeIconKind(li.title);
+        LineIconView watermark = new LineIconView(this, iconKind, 0x24FFFFFF);
         FrameLayout.LayoutParams watermarkLp = new FrameLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.BOTTOM | Gravity.END);
-        watermarkLp.setMargins(dp(10), 0, dp(12), dp(4));
+                dp(56), dp(56), Gravity.BOTTOM | Gravity.END);
+        watermarkLp.setMargins(0, 0, dp(8), dp(8));
         tile.addView(watermark, watermarkLp);
 
         LinearLayout body = Ui.linear(this, LinearLayout.VERTICAL);
@@ -836,7 +833,7 @@ public final class MainActivity extends Activity {
         top.setGravity(Gravity.CENTER_VERTICAL);
         FrameLayout badge = new FrameLayout(this);
         badge.setBackground(Ui.oval(this, li.container));
-        LineIconView lifeIcon = new LineIconView(this, lifeIconKind(li.title), li.onContainer);
+        LineIconView lifeIcon = new LineIconView(this, iconKind, li.onContainer);
         badge.addView(lifeIcon, new FrameLayout.LayoutParams(dp(18), dp(18), Gravity.CENTER));
         top.addView(badge, new LinearLayout.LayoutParams(dp(28), dp(28)));
         TextView title = Ui.text(this, li.title, 12.5f, Ui.TEXT_2, Ui.TF_REGULAR);

@@ -35,7 +35,7 @@ public final class WeatherWidgetProvider extends AppWidgetProvider {
         rv.setOnClickPendingIntent(R.id.widget_root, WeatherAlarmScheduler.openAppIntent(context));
         Model.City city = (f != null && f.city != null) ? f.city : CityStore.getSelected(context);
         if (f == null || f.current == null) {
-            rv.setTextViewText(R.id.widget_city, city == null ? "天青天气" : city.name);
+            rv.setTextViewText(R.id.widget_city, city == null ? "天气" : city.name);
             rv.setTextViewText(R.id.widget_status, "尚未获取天气");
             rv.setTextViewText(R.id.widget_temp, "--°");
             rv.setTextViewText(R.id.widget_condition, "点按打开应用");
