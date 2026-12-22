@@ -123,11 +123,9 @@ public final class MainActivity extends Activity {
         loadingView.setBackgroundColor(0x66070D16);
         loadingView.setClickable(true);
         loadingView.setVisibility(View.GONE);
-        WeatherIconView icon = new WeatherIconView(this, codeSafe(1), true);
-        loadingView.addView(icon, new LinearLayout.LayoutParams(dp(118), dp(118)));
         loadingTitle = Ui.text(this, "正在获取天气", 17f, Ui.TEXT, Ui.TF_MEDIUM);
         loadingTitle.setGravity(Gravity.CENTER);
-        loadingView.addView(loadingTitle, Ui.lp(this, ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, 0, 12, 0, 0));
+        loadingView.addView(loadingTitle, Ui.lp(this, ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, 0, 0, 0, 0));
         loadingCity = Ui.text(this, "", 12.5f, Ui.TEXT_3, Ui.TF_REGULAR);
         loadingCity.setGravity(Gravity.CENTER);
         loadingView.addView(loadingCity, Ui.lp(this, ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, 0, 6, 0, 0));
@@ -136,8 +134,6 @@ public final class MainActivity extends Activity {
         spinner.setIndeterminateTintList(ColorStateList.valueOf(Ui.PRIMARY));
         loadingView.addView(spinner, Ui.lp(this, dp(34), dp(34), 0, 18, 0, 0));
     }
-
-    private int codeSafe(int code) { return code; }
 
     private void buildTopBar() {
         topBar = new LinearLayout(this);
@@ -829,31 +825,58 @@ public final class MainActivity extends Activity {
         addCard(c);
     }
 
-    private LinearLayout lifeTile(WeatherInsights.LifeIndex li) {
-        LinearLayout tile = Ui.linear(this, LinearLayout.VERTICAL);
+    private View lifeTile(WeatherInsights.LifeIndex li) {
+        FrameLayout tile = new FrameLayout(this);
         tile.setBackground(Ui.stroke(this, 0x10FFFFFF, 0x16FFFFFF, 20, 1));
-        tile.setPadding(dp(12), dp(12), dp(12), dp(12));
+
+        // A low-contrast item name sits behind the content as a watermark.
+        TextView watermark = Ui.text(this, li.title, li.title.length() > 2 ? 30f : 34f, 0x24FFFFFF, Ui.TF_MEDIUM);
+        watermark.setGravity(Gravity.END | Gravity.BOTTOM);
+        watermark.setSingleLine(true);
+        watermark.setEllipsize(TextUtils.TruncateAt.END);
+        watermark.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        FrameLayout.LayoutParams watermarkLp = new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.BOTTOM | Gravity.END);
+        watermarkLp.setMargins(dp(10), 0, dp(12), dp(4));
+        tile.addView(watermark, watermarkLp);
+
+        LinearLayout body = Ui.linear(this, LinearLayout.VERTICAL);
+        body.setPadding(dp(12), dp(12), dp(12), dp(12));
         LinearLayout top = Ui.linear(this, LinearLayout.HORIZONTAL);
         top.setGravity(Gravity.CENTER_VERTICAL);
-        TextView glyph = Ui.text(this, li.glyph, 14f, li.onContainer, Ui.TF_MEDIUM);
-        glyph.setGravity(Gravity.CENTER);
-        glyph.setBackground(Ui.oval(this, li.container));
-        top.addView(glyph, new LinearLayout.LayoutParams(dp(28), dp(28)));
+        FrameLayout badge = new FrameLayout(this);
+        badge.setBackground(Ui.oval(this, li.container));
+        LineIconView lifeIcon = new LineIconView(this, lifeIconKind(li.title), li.onContainer);
+        badge.addView(lifeIcon, new FrameLayout.LayoutParams(dp(18), dp(18), Gravity.CENTER));
+        top.addView(badge, new LinearLayout.LayoutParams(dp(28), dp(28)));
         TextView title = Ui.text(this, li.title, 12.5f, Ui.TEXT_2, Ui.TF_REGULAR);
         title.setSingleLine(true);
         title.setEllipsize(TextUtils.TruncateAt.END);
         top.addView(title, Ui.weight(this, 1f, ViewGroup.LayoutParams.WRAP_CONTENT, 8, 0, 0, 0));
-        tile.addView(top);
+        body.addView(top);
         TextView level = Ui.text(this, li.level, 16f, Ui.TEXT, Ui.TF_MEDIUM);
         level.setSingleLine(true);
         level.setEllipsize(TextUtils.TruncateAt.END);
-        tile.addView(level, Ui.lp(this, ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, 0, 8, 0, 0));
+        body.addView(level, Ui.lp(this, ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, 0, 8, 0, 0));
         TextView advice = Ui.text(this, li.advice, 11f, Ui.TEXT_2, Ui.TF_REGULAR);
         advice.setMaxLines(2);
         advice.setEllipsize(TextUtils.TruncateAt.END);
         advice.setLineSpacing(dp(1.5f), 1f);
-        tile.addView(advice, Ui.lp(this, ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, 0, 3, 0, 0));
+        body.addView(advice, Ui.lp(this, ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, 0, 3, 0, 0));
+        tile.addView(body, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         return tile;
+    }
+
+    private int lifeIconKind(String title) {
+        if ("穿衣".equals(title)) return LineIconView.CLOTHES;
+        if ("晨练".equals(title)) return LineIconView.SUNRISE;
+        if ("紫外线".equals(title)) return LineIconView.SUN;
+        if ("雨伞".equals(title)) return LineIconView.UMBRELLA;
+        if ("洗车".equals(title)) return LineIconView.CAR;
+        if ("晾晒".equals(title)) return LineIconView.HANGER;
+        if ("感冒".equals(title)) return LineIconView.THERMO;
+        if ("运动".equals(title)) return LineIconView.DUMBBELL;
+        return LineIconView.SUN;
     }
 
     private void buildLifeCard() {
@@ -901,7 +924,7 @@ public final class MainActivity extends Activity {
         buttons.addView(link, Ui.lp(this, ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, 6, 0, 0, 0));
         c.addView(buttons, Ui.match(this, 10, 0));
 
-        TextView version = Ui.text(this, "天青天气 1.0.0 · 本地缓存 10 分钟", 10.5f, Ui.TEXT_3, Ui.TF_REGULAR);
+        TextView version = Ui.text(this, "天青天气 1.0.1 · 本地缓存 10 分钟", 10.5f, Ui.TEXT_3, Ui.TF_REGULAR);
         version.setGravity(Gravity.CENTER);
         c.addView(version, Ui.match(this, 12, 0));
         addCard(c);

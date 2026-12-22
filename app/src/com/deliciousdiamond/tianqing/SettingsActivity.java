@@ -258,7 +258,7 @@ public final class SettingsActivity extends Activity {
 
         // About
         LinearLayout about = card();
-        addHeader(about, "关于", "版本 1.0.0");
+        addHeader(about, "关于", "版本 1.0.1");
         TextView body = Ui.text(this,
                 "天青天气是一款只在本机完成换算、绘图和指数计算的天气应用。\n\n"
                         + "天气与空气质量数据由 Open-Meteo 提供（CC BY 4.0）。城市搜索会向 Open-Meteo 地理编码服务发送查询词；定位仅用于确定当前城市。\n\n"

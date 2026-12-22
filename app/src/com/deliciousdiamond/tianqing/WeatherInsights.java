@@ -23,14 +23,13 @@ public final class WeatherInsights {
     }
 
     public static final class LifeIndex {
-        public String glyph;
         public String title;
         public String level;
         public String advice;
         public int container;
         public int onContainer;
-        public LifeIndex(String glyph, String title, String level, String advice, int container, int onContainer) {
-            this.glyph = glyph; this.title = title; this.level = level; this.advice = advice;
+        public LifeIndex(String title, String level, String advice, int container, int onContainer) {
+            this.title = title; this.level = level; this.advice = advice;
             this.container = container; this.onContainer = onContainer;
         }
     }
@@ -169,7 +168,7 @@ public final class WeatherInsights {
         else if (high >= 10) { level = "微凉"; advice = "夹克、风衣等外套更合适"; }
         else if (high >= 0) { level = "寒冷"; advice = "毛衣加厚外套，注意保暖"; }
         else { level = "严寒"; advice = "羽绒服、帽子手套齐备"; }
-        out.add(new LifeIndex("衣", "穿衣", level, advice, Ui.PRIMARY_CONTAINER, Ui.ON_PRIMARY_CONTAINER));
+        out.add(new LifeIndex("穿衣", level, advice, Ui.PRIMARY_CONTAINER, Ui.ON_PRIMARY_CONTAINER));
 
         // 2. morning exercise
         if (precip || (prob >= 60) || (gustMax >= 62) || (!Double.isNaN(aqi) && aqi > 150) || (!Double.isNaN(low) && low <= -5)) {
@@ -179,31 +178,31 @@ public final class WeatherInsights {
         } else {
             level = "较适宜"; advice = "出门前留意气温与风力变化";
         }
-        out.add(new LifeIndex("练", "晨练", level, advice, Ui.SECONDARY_CONTAINER, Ui.ON_SECONDARY_CONTAINER));
+        out.add(new LifeIndex("晨练", level, advice, Ui.SECONDARY_CONTAINER, Ui.ON_SECONDARY_CONTAINER));
 
         // 3. UV
         level = Units.uvLevel(uv);
         advice = Units.uvAdvice(uv);
-        out.add(new LifeIndex("紫", "紫外线", level, advice, Ui.TERTIARY_CONTAINER, Ui.ON_TERTIARY_CONTAINER));
+        out.add(new LifeIndex("紫外线", level, advice, Ui.TERTIARY_CONTAINER, Ui.ON_TERTIARY_CONTAINER));
 
         // 4. umbrella
         if (precip || (!Double.isNaN(prob) && prob >= 50)) { level = "建议带伞"; advice = "降水概率较高，折叠伞更轻便"; }
         else if (tomorrowPrecip || (!Double.isNaN(prob) && prob >= 20)) { level = "备一把伞"; advice = "存在短时降水可能，可备折叠伞"; }
         else { level = "无需带伞"; advice = "全天降水概率较低"; }
-        out.add(new LifeIndex("伞", "雨伞", level, advice, Ui.PRIMARY_CONTAINER, Ui.ON_PRIMARY_CONTAINER));
+        out.add(new LifeIndex("雨伞", level, advice, Ui.PRIMARY_CONTAINER, Ui.ON_PRIMARY_CONTAINER));
 
         // 5. car wash
         if (precip || tomorrowPrecip) { level = "不宜洗车"; advice = "今明两天有降水，洗车后容易变脏"; }
         else if (!Double.isNaN(gustMax) && gustMax >= 50) { level = "注意风沙"; advice = "风力较大，洗车后易沾灰尘"; }
         else { level = "适宜洗车"; advice = "天气平稳，未来一天无明显降水"; }
-        out.add(new LifeIndex("车", "洗车", level, advice, Ui.SECONDARY_CONTAINER, Ui.ON_SECONDARY_CONTAINER));
+        out.add(new LifeIndex("洗车", level, advice, Ui.SECONDARY_CONTAINER, Ui.ON_SECONDARY_CONTAINER));
 
         // 6. drying
         if (precip) { level = "不宜晾晒"; advice = "有降水，建议在室内晾晒"; }
         else if (d.weatherCode == 0 || d.weatherCode == 1) { level = "适宜晾晒"; advice = "阳光与通风条件都不错"; }
         else if (d.weatherCode == 2) { level = "较适宜"; advice = "云量一般，可适时晾晒"; }
         else { level = "较适宜"; advice = "天空云量较多，注意天气变化"; }
-        out.add(new LifeIndex("晒", "晾晒", level, advice, Ui.TERTIARY_CONTAINER, Ui.ON_TERTIARY_CONTAINER));
+        out.add(new LifeIndex("晾晒", level, advice, Ui.TERTIARY_CONTAINER, Ui.ON_TERTIARY_CONTAINER));
 
         // 7. cold risk
         double diff = high - low;
@@ -212,7 +211,7 @@ public final class WeatherInsights {
         } else {
             level = "少发"; advice = "天气较稳定，保持规律作息";
         }
-        out.add(new LifeIndex("感", "感冒", level, advice, Ui.PRIMARY_CONTAINER, Ui.ON_PRIMARY_CONTAINER));
+        out.add(new LifeIndex("感冒", level, advice, Ui.PRIMARY_CONTAINER, Ui.ON_PRIMARY_CONTAINER));
 
         // 8. outdoor sports
         if (precip || (!Double.isNaN(aqi) && aqi > 150) || (!Double.isNaN(high) && high >= 35) || (!Double.isNaN(low) && low <= -8) || (!Double.isNaN(gustMax) && gustMax >= 62)) {
@@ -222,7 +221,7 @@ public final class WeatherInsights {
         } else {
             level = "较适宜"; advice = "运动前做好热身，出汗后及时补水";
         }
-        out.add(new LifeIndex("动", "运动", level, advice, Ui.SECONDARY_CONTAINER, Ui.ON_SECONDARY_CONTAINER));
+        out.add(new LifeIndex("运动", level, advice, Ui.SECONDARY_CONTAINER, Ui.ON_SECONDARY_CONTAINER));
 
         return out;
     }
