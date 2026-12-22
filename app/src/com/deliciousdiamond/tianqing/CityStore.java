@@ -11,13 +11,15 @@ import java.util.List;
 
 /** Persistent favourites, selected city and user display preferences. */
 public final class CityStore {
+    public static final int DEFAULT_BACKGROUND = 0xFF080E17;
+
     private static final String PREFS = "tianqing_prefs";
     private static final String K_CITIES = "cities";
     private static final String K_SELECTED = "selected_id";
     private static final String K_TEMP = "temp_unit";
     private static final String K_WIND = "wind_unit";
     private static final String K_OFFLINE = "offline_mode";
-    private static final String K_ANIM = "animate_background";
+    private static final String K_BACKGROUND = "background_color";
     private static final String K_NOTIFY = "notify_enabled";
     private static final String K_NOTIFY_HOUR = "notify_hour";
     private static final String K_NOTIFY_MIN = "notify_min";
@@ -146,8 +148,13 @@ public final class CityStore {
     public static void setWindUnit(Context c, int v) { sp(c).edit().putInt(K_WIND, v).apply(); }
     public static boolean isOfflineMode(Context c) { return sp(c).getBoolean(K_OFFLINE, false); }
     public static void setOfflineMode(Context c, boolean v) { sp(c).edit().putBoolean(K_OFFLINE, v).apply(); }
-    public static boolean isAnimationEnabled(Context c) { return sp(c).getBoolean(K_ANIM, true); }
-    public static void setAnimationEnabled(Context c, boolean v) { sp(c).edit().putBoolean(K_ANIM, v).apply(); }
+    public static int getBackgroundColor(Context c) {
+        int color = sp(c).getInt(K_BACKGROUND, DEFAULT_BACKGROUND);
+        return 0xFF000000 | (color & 0x00FFFFFF);
+    }
+    public static void setBackgroundColor(Context c, int color) {
+        sp(c).edit().putInt(K_BACKGROUND, 0xFF000000 | (color & 0x00FFFFFF)).apply();
+    }
     public static boolean isNotifyEnabled(Context c) { return sp(c).getBoolean(K_NOTIFY, false); }
     public static void setNotifyEnabled(Context c, boolean v) { sp(c).edit().putBoolean(K_NOTIFY, v).apply(); }
     public static int getNotifyHour(Context c) { return sp(c).getInt(K_NOTIFY_HOUR, 7); }

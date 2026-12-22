@@ -5,7 +5,6 @@ import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
-import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
@@ -68,7 +67,7 @@ public final class CitiesActivity extends Activity {
     private ProgressBar locateProgress;
 
     private WeatherRepository repo;
-    private WeatherSkyView sky;
+    private int backgroundColor;
     private Handler handler;
     private Runnable searchRunnable;
     private Runnable locateTimeout;
@@ -87,7 +86,8 @@ public final class CitiesActivity extends Activity {
 
     @Override protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        Ui.systemBars(this);
+        backgroundColor = CityStore.getBackgroundColor(this);
+        Ui.systemBars(this, backgroundColor);
         repo = WeatherRepository.get(this);
         handler = new Handler(Looper.getMainLooper());
         geocodePool = Executors.newSingleThreadExecutor();
@@ -95,11 +95,7 @@ public final class CitiesActivity extends Activity {
         offline = CityStore.isOfflineMode(this);
 
         root = new android.widget.FrameLayout(this);
-        root.setBackgroundColor(0xFF080E17);
-        sky = new WeatherSkyView(this);
-        sky.configure(WeatherCodes.SCENE_CLOUDY_NIGHT);
-        sky.setAnimated(CityStore.isAnimationEnabled(this));
-        root.addView(sky, new android.widget.FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        root.setBackgroundColor(backgroundColor);
 
         LinearLayout column = new LinearLayout(this);
         column.setOrientation(LinearLayout.VERTICAL);
@@ -132,6 +128,16 @@ public final class CitiesActivity extends Activity {
         });
         root.requestApplyInsets();
         renderSavedCities();
+    }
+
+    @Override protected void onResume() {
+        super.onResume();
+        int newBackground = CityStore.getBackgroundColor(this);
+        if (newBackground != backgroundColor) {
+            backgroundColor = newBackground;
+            root.setBackgroundColor(backgroundColor);
+            Ui.systemBars(this, backgroundColor);
+        }
     }
 
     private void buildTopBar(LinearLayout column) {

@@ -2,18 +2,6 @@ package com.deliciousdiamond.tianqing;
 
 /** WMO weather-code interpretation used by the service and the custom icon renderer. */
 public final class WeatherCodes {
-    public static final int SCENE_CLEAR_DAY = 0;
-    public static final int SCENE_CLEAR_NIGHT = 1;
-    public static final int SCENE_PARTLY_DAY = 2;
-    public static final int SCENE_PARTLY_NIGHT = 3;
-    public static final int SCENE_CLOUDY_DAY = 4;
-    public static final int SCENE_CLOUDY_NIGHT = 5;
-    public static final int SCENE_OVERCAST = 6;
-    public static final int SCENE_FOG = 7;
-    public static final int SCENE_RAIN = 8;
-    public static final int SCENE_SNOW = 9;
-    public static final int SCENE_THUNDER = 10;
-
     private WeatherCodes() {}
 
     public static String label(int code) {
@@ -64,28 +52,6 @@ public final class WeatherCodes {
             case 96: case 99: return "雷暴冰雹";
             default: return label(code);
         }
-    }
-
-    public static int sceneFor(int code, boolean isDay) {
-        switch (code) {
-            case 0: return isDay ? SCENE_CLEAR_DAY : SCENE_CLEAR_NIGHT;
-            case 1:
-            case 2: return isDay ? SCENE_PARTLY_DAY : SCENE_PARTLY_NIGHT;
-            case 3: return isDay ? SCENE_CLOUDY_DAY : SCENE_CLOUDY_NIGHT;
-            case 45:
-            case 48: return SCENE_FOG;
-            case 51: case 53: case 55: case 56: case 57:
-            case 61: case 63: case 65: case 66: case 67:
-            case 80: case 81: case 82: return SCENE_RAIN;
-            case 71: case 73: case 75: case 77: case 85: case 86: return SCENE_SNOW;
-            case 95: case 96: case 99: return SCENE_THUNDER;
-            default: return isDay ? SCENE_PARTLY_DAY : SCENE_PARTLY_NIGHT;
-        }
-    }
-
-    public static int sceneFor(Model.Forecast f) {
-        if (f == null || f.current == null) return SCENE_CLEAR_NIGHT;
-        return sceneFor(f.current.weatherCode, f.current.isDay);
     }
 
     public static boolean isRain(int code) {

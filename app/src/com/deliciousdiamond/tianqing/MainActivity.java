@@ -3,13 +3,8 @@ package com.deliciousdiamond.tianqing;
 import android.animation.ObjectAnimator;
 import android.animation.ValueAnimator;
 import android.app.Activity;
-import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.content.res.ColorStateList;
-import android.graphics.Color;
-import android.graphics.Typeface;
-import android.graphics.drawable.GradientDrawable;
-import android.net.Uri;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.util.TypedValue;
@@ -26,7 +21,6 @@ import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 import android.widget.ScrollView;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -37,7 +31,6 @@ import java.util.Locale;
 /** Home screen: live/offline weather, hourly + 16-day forecasts, charts, AQI and lifestyle indices. */
 public final class MainActivity extends Activity {
     private FrameLayout root;
-    private WeatherSkyView sky;
     private ScrollView scroll;
     private LinearLayout content;
     private LinearLayout topBar;
@@ -54,7 +47,7 @@ public final class MainActivity extends Activity {
     private int tempUnit = Units.TEMP_C;
     private int windUnit = Units.WIND_KMH;
     private boolean offlineMode;
-    private boolean animEnabled = true;
+    private int backgroundColor;
     private boolean loading;
     private boolean dailyExpanded;
     private boolean hasResumed;
@@ -70,7 +63,8 @@ public final class MainActivity extends Activity {
 
     @Override protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        Ui.systemBars(this);
+        backgroundColor = CityStore.getBackgroundColor(this);
+        Ui.systemBars(this, backgroundColor);
         repo = WeatherRepository.get(this);
         buildRoot();
         setContentView(root);
@@ -87,16 +81,11 @@ public final class MainActivity extends Activity {
         tempUnit = CityStore.getTempUnit(this);
         windUnit = CityStore.getWindUnit(this);
         offlineMode = CityStore.isOfflineMode(this);
-        animEnabled = CityStore.isAnimationEnabled(this);
-        if (sky != null) sky.setAnimated(animEnabled);
     }
 
     private void buildRoot() {
         root = new FrameLayout(this);
-        root.setBackgroundColor(0xFF080E17);
-
-        sky = new WeatherSkyView(this);
-        root.addView(sky, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        root.setBackgroundColor(backgroundColor);
 
         scroll = new ScrollView(this);
         scroll.setFillViewport(true);
@@ -120,7 +109,6 @@ public final class MainActivity extends Activity {
         loadingView = new LinearLayout(this);
         loadingView.setOrientation(LinearLayout.VERTICAL);
         loadingView.setGravity(Gravity.CENTER);
-        loadingView.setBackgroundColor(0x66070D16);
         loadingView.setClickable(true);
         loadingView.setVisibility(View.GONE);
         loadingTitle = Ui.text(this, "正在获取天气", 17f, Ui.TEXT, Ui.TF_MEDIUM);
@@ -135,14 +123,18 @@ public final class MainActivity extends Activity {
         loadingView.addView(spinner, Ui.lp(this, dp(34), dp(34), 0, 18, 0, 0));
     }
 
+    private void applyBackground() {
+        root.setBackgroundColor(backgroundColor);
+        topBar.setBackground(Ui.topFade(backgroundColor));
+        Ui.systemBars(this, backgroundColor);
+    }
+
     private void buildTopBar() {
         topBar = new LinearLayout(this);
         topBar.setOrientation(LinearLayout.HORIZONTAL);
         topBar.setGravity(Gravity.CENTER_VERTICAL);
         topBar.setPadding(dp(12), dp(8), dp(12), dp(8));
-        GradientDrawable barBg = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
-                new int[]{0xF0070D16, 0xB3070D16, 0x00070D16});
-        topBar.setBackground(barBg);
+        topBar.setBackground(Ui.topFade(backgroundColor));
 
         cityPill = new LinearLayout(this);
         cityPill.setOrientation(LinearLayout.HORIZONTAL);
@@ -300,10 +292,10 @@ public final class MainActivity extends Activity {
         int newTemp = CityStore.getTempUnit(this);
         int newWind = CityStore.getWindUnit(this);
         boolean newOffline = CityStore.isOfflineMode(this);
-        boolean newAnim = CityStore.isAnimationEnabled(this);
-        if (newAnim != animEnabled) {
-            animEnabled = newAnim;
-            sky.setAnimated(newAnim);
+        int newBackground = CityStore.getBackgroundColor(this);
+        if (newBackground != backgroundColor) {
+            backgroundColor = newBackground;
+            applyBackground();
         }
         Model.City selected = CityStore.getSelected(this);
         if (selected == null) return;
@@ -355,7 +347,6 @@ public final class MainActivity extends Activity {
     private void renderForecast(boolean preserveScroll) {
         if (forecast == null) return;
         int oldY = scroll.getScrollY();
-        sky.configure(WeatherCodes.sceneFor(forecast));
         showLoading(false);
         content.removeAllViews();
         hours24 = new ArrayList<>();
@@ -375,7 +366,6 @@ public final class MainActivity extends Activity {
         buildDetailsCard();
         buildAirCard();
         buildLifeCard();
-        buildFooter();
 
         updateTopBar();
         WeatherWidgetProvider.updateAll(this, forecast, tempUnit);
@@ -900,76 +890,4 @@ public final class MainActivity extends Activity {
         addCard(c);
     }
 
-    private void buildFooter() {
-        LinearLayout c = card();
-        addHeader(c, "关于数据", "仅本机计算");
-        TextView note = Ui.text(this,
-                "天气与空气质量数据由 Open-Meteo 提供（CC BY 4.0）。单位换算、图表与生活指数都在本机完成；离线演示数据由本机生成，不代表真实预报。",
-                12.5f, Ui.TEXT_2, Ui.TF_REGULAR);
-        note.setLineSpacing(dp(3), 1f);
-        c.addView(note);
-        TextView widgetNote = Ui.text(this, "桌面小组件：长按桌面空白处 → 小组件 → 天青天气 · 当前天气。", 11.5f, Ui.TEXT_3, Ui.TF_REGULAR);
-        widgetNote.setLineSpacing(dp(2), 1f);
-        c.addView(widgetNote, Ui.match(this, 10, 0));
-
-        LinearLayout buttons = Ui.linear(this, LinearLayout.HORIZONTAL);
-        buttons.setGravity(Gravity.CENTER_VERTICAL);
-        TextView share = Ui.tonalButton(this, "分享天气", new View.OnClickListener() {
-            @Override public void onClick(View v) { shareWeather(); }
-        });
-        buttons.addView(share);
-        TextView link = Ui.textButton(this, "访问 Open-Meteo", Ui.PRIMARY, new View.OnClickListener() {
-            @Override public void onClick(View v) { openSource(); }
-        });
-        buttons.addView(link, Ui.lp(this, ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, 6, 0, 0, 0));
-        c.addView(buttons, Ui.match(this, 10, 0));
-
-        TextView version = Ui.text(this, "天青天气 1.0.1 · 本地缓存 10 分钟", 10.5f, Ui.TEXT_3, Ui.TF_REGULAR);
-        version.setGravity(Gravity.CENTER);
-        c.addView(version, Ui.match(this, 12, 0));
-        addCard(c);
-    }
-
-    private void shareWeather() {
-        if (forecast == null) return;
-        Model.Current cur = forecast.current;
-        LocalDateTime now = TimeUtils.nowAt(forecast.utcOffsetSeconds);
-        Model.Day day0 = forecast.daily.isEmpty() ? null : forecast.daily.get(0);
-        StringBuilder sb = new StringBuilder();
-        sb.append("【天青天气】").append(forecast.city.name).append(" ").append(TimeUtils.formatDateTimeCN(now)).append("\n");
-        sb.append("当前 ").append(Units.tempWithUnit(cur.temperature, tempUnit)).append(" ").append(WeatherCodes.label(cur.weatherCode));
-        if (!Double.isNaN(cur.apparentTemperature)) sb.append("，体感 ").append(Units.tempWithUnit(cur.apparentTemperature, tempUnit));
-        sb.append("。");
-        if (day0 != null) {
-            sb.append("今日 ").append(Units.tempText(day0.temperatureMin, tempUnit)).append(" ~ ").append(Units.tempText(day0.temperatureMax, tempUnit))
-                    .append("，降水概率 ").append(Units.percent(day0.precipitationProbabilityMax)).append("。");
-        }
-        sb.append("\n").append(WeatherInsights.heroSummary(forecast, tempUnit));
-        sb.append("\n").append(WeatherInsights.precipSummary(forecast));
-        if (forecast.air != null && !Double.isNaN(forecast.air.usAqi)) {
-            sb.append("\n空气质量：").append(Units.aqiLevel(forecast.air.usAqi)).append("（AQI ").append(Math.round(forecast.air.usAqi)).append("）");
-        }
-        if (forecast.demo) sb.append("\n（离线演示数据，非实时）");
-        sb.append("\n—— 来自天青天气");
-        Intent send = new Intent(Intent.ACTION_SEND);
-        send.setType("text/plain");
-        send.putExtra(Intent.EXTRA_TEXT, sb.toString());
-        try {
-            startActivity(Intent.createChooser(send, "分享天气"));
-        } catch (ActivityNotFoundException e) {
-            toast("没有可用的分享应用");
-        }
-    }
-
-    private void openSource() {
-        try {
-            startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("https://open-meteo.com/")));
-        } catch (ActivityNotFoundException e) {
-            toast("无法打开浏览器");
-        }
-    }
-
-    private void toast(String message) {
-        Toast.makeText(this, message, Toast.LENGTH_SHORT).show();
-    }
 }

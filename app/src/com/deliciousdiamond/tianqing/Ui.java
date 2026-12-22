@@ -140,6 +140,16 @@ public final class Ui {
         return g;
     }
 
+    public static int withAlpha(int color, int alpha) {
+        return (color & 0x00FFFFFF) | ((alpha & 0xFF) << 24);
+    }
+
+    /** A top-bar fade built from the selected solid background colour. */
+    public static GradientDrawable topFade(int background) {
+        return new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
+                new int[]{withAlpha(background, 0xF0), withAlpha(background, 0xB3), withAlpha(background, 0x00)});
+    }
+
     public static RippleDrawable ripple(Drawable content, int rippleColor) {
         ColorStateList csl = ColorStateList.valueOf(rippleColor);
         return new RippleDrawable(csl, content, null);
@@ -242,10 +252,10 @@ public final class Ui {
         return text(c, title, 18f, TEXT, TF_MEDIUM);
     }
 
-    public static void systemBars(Activity a) {
+    public static void systemBars(Activity a, int backgroundColor) {
         Window w = a.getWindow();
         w.setStatusBarColor(Color.TRANSPARENT);
-        w.setNavigationBarColor(0xB30B111B);
+        w.setNavigationBarColor(backgroundColor);
         View decor = w.getDecorView();
         int flags = View.SYSTEM_UI_FLAG_LAYOUT_STABLE | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN;
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {

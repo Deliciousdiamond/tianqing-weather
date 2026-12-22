@@ -17,7 +17,7 @@ import java.util.zip.GZIPInputStream;
 
 /** Thin HTTPS client for the keyless Open-Meteo forecast, air-quality and geocoding services. */
 public final class WeatherApi {
-    private static final String UA = "TianQingWeather/1.0.1 (Android; https://github.com/Deliciousdiamond/tianqing-weather)";
+    private static final String UA = "TianQingWeather/1.0.2 (Android; https://github.com/Deliciousdiamond/tianqing-weather)";
     private static final int MAX_BYTES = 4 * 1024 * 1024;
 
     private WeatherApi() {}

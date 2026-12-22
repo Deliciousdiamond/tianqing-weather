@@ -10,7 +10,7 @@
 #   KEYSTORE        signing keystore (default keystore/release.jks)
 #   KEY_ALIAS       key alias (default release)
 #   KEYSTORE_PASS   keystore password (or set in .env)
-#   OUT             output path (default build/TianQingWeather-1.0.1.apk)
+#   OUT             output path (default build/TianQingWeather-1.0.2.apk)
 #   COPY_TO         optionally copy the signed APK here
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -25,7 +25,7 @@ fi
 ANDROID_JAR="${ANDROID_JAR:-${ANDROID_HOME:-$HOME/Android/Sdk}/platforms/android-29/android.jar}"
 KEYSTORE="${KEYSTORE:-keystore/release.jks}"
 KEY_ALIAS="${KEY_ALIAS:-release}"
-OUT="${OUT:-build/TianQingWeather-1.0.1.apk}"
+OUT="${OUT:-build/TianQingWeather-1.0.2.apk}"
 KEY_PASS="${KEY_PASS:-${KEYSTORE_PASS:-}}"
 LAMBDA_STUBS="${LAMBDA_STUBS:-$(dirname "$(command -v d8 2>/dev/null || echo ./d8)")/core-lambda-stubs.jar}"
 
